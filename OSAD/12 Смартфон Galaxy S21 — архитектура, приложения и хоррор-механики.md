@@ -1,6 +1,6 @@
 ---
 title: Смартфон Galaxy S21 — архитектура, приложения и хоррор-механики
-date: 2026-12-26
+date: 2026-12-27
 tags:
   - osad
   - phone
@@ -12,7 +12,7 @@ status: implemented
 
 # Смартфон `Galaxy S21` — архитектура, приложения и хоррор-механики
 
-> Обновлено: 2026-12-26. Полная спецификация пересоздания смартфона с нуля (**всё, кроме 3D-модели корпуса `GalaxyS21.prefab`**) для одиночного хоррора **O.S.A.D.**
+> Обновлено: 2026-12-27. Полная спецификация и отчёт о пересоздании смартфона с нуля (**всё, кроме 3D-модели корпуса `GalaxyS21.prefab`**) для одиночного хоррора **O.S.A.D.**
 > Визуальная схема: [[OSAD/12 Смартфон Galaxy S21 (архитектура).canvas]].
 > Связки: [[OSAD/00 Концепция и текущие знания о сюжете]] · [[OSAD/03 Канон мира, герой и O.S.A.D]] · [[OSAD/04 Реальные локации 7-го микрорайона]] · [[OSAD/05 Концовки (камерные, без спасения города)]] · [[OSAD/06 Инструменты и аномалии (в работе)]] · [[OSAD/07 Дом, экономика долга и безопасность]] · [[OSAD/08 Экономика, каталог покупок и ежедневная работа]] · [[OSAD/09 Сценарий 7 дней стажировки]] · [[OSAD/10 Выпуски TikTok О.С.А.Д. и находка Дня 5]] · [[OSAD/11 Квартира-лаборатория (Рачкова 10А) — планировка и рабочие нюансы]].
 
@@ -124,10 +124,14 @@ status: implemented
 
 ## 4. Полная спецификация всех 8 приложений (без «Лапок»)
 
-### 4.1. `TikTok` — лента с выпусками О.С.А.Д. и комментариями
+### 4.1. `TikTok` — чистая живая лента WebView2 (без перехвата О.С.А.Д.)
 
-- Переработка `FeedSequence` → **`FeedOrchestrator`**:
-  - Настраиваемое чередование обычных видео (официальный WebView2 `WindowsTikTokView` Embed; при `Нет сети` или отсутствии WebView2 — честная заглушка без зависания) и локальных выпусков О.С.А.Д. (`Assets/StreamingAssets/Media/catalog.json` → `PrivateMedia/*.mp4`).
+- **Живая лента (`EmbeddedPlayer.exe` · WebView2, `19 456` байт):**
+  - Загружается официальный `https://www.tiktok.com/` в локальном профиле `%LocalAppData%\OSAD\EmbeddedPlayer` (без парсинга HTML, приватных API, обхода капчи и без внедрения JS-наблюдателя `LIVE_STEP`; добровольный вход и CAPTCHA — напрямую в окне S21).
+  - **Техфича 1 — предзагрузка / мгновенный возврат:** при открытии S21 запускается тихий `PRELOAD_LIVE` (скрыто и `IsMuted = true`), страница не сбрасывается на `about:blank` при скрытии, возврат мгновенный.
+  - **Техфича 2 — строгий `HIDE + mute`:** окно WebView2 немедленно скрывается, `CoreWebView2.IsMuted = true` и все `<video,audio>` ставятся на паузу при закрытии телефона (`Tab`/`Esc`), открытии шторки, блокировке, панели «Комментарии», потере сети (`Нет сети`) и в аварийном режиме `≤3%`.
+  - **Перехват видео О.С.А.Д. из живой ленты TikTok убран (2026-12-27):** кнопки `Далее ›` / `‹ Ранее` просто листают ленту `tiktok.com` (`STEP_LIVE`). Локальные выпуски О.С.А.Д. №5–№8 остаются доступны через **Архив О.С.А.Д.** (`JumpToRecord`).
+- **Архивные выпуски и привязка к дням (`FeedOrchestrator`):**
   - **Привязка выпусков к дням стажировки:**
     - **День 1:** Выпуск №5 · Аномалия №10 **«ПРОТЕЗ»** (`O.S.A.D.mp4`, `9/10`);
     - **День 3:** Выпуск №6 · Аномалия №14 **«ПОВТОР»** (`OSAD_Ep06_Povtor.mp4`, `7/10`);
@@ -225,7 +229,7 @@ Assets/_Project/Scripts/Phone/
 │   ├── PhoneDisplayHost.cs      # OLED RenderTexture 720×1560, материал OSAD_PhoneOLED, UI-камера
 │   ├── PhoneInputRouter.cs      # Единый роутер мыши, колеса и клавиатуры (0 EventSystem)
 │   ├── PhoneAudioController.cs  # Динамик, вибро, сигналы push/затвора, учёт тихого режима
-│   └── WindowsTikTokView.cs     # Официальный WebView2 Embed (без зависаний при офлайне)
+│   └── WindowsTikTokView.cs     # Официальный WebView2 (ModeLive + Embed, предзагрузка, строгий HIDE+mute)
 ├── UI/
 │   ├── IPhoneApp.cs             # Общий интерфейс жизненного цикла приложения
 │   ├── PhoneUiKit.cs            # Базовые примитивы UI под сетку 360×780 (карточки, табы, кнопки)
@@ -275,3 +279,11 @@ Assets/_Project/Scripts/Phone/
 - [x] **Этап 2 — Медиа и полевые приложения (выполнен 2026-12-27):** созданы `PhoneContentCatalog.cs` (каноничные комментарии из заметки `10` для выпусков №5–№8 с открытием тизера Д2 `@pobedy13_night`, карточки Архива О.С.А.Д. и 3 фрагмента VHS Дня 5), `FeedOrchestrator.cs` (day-gating Д1/Д3/Д4/Д5 поверх `FeedSequence`), `PhonePhotoStore.cs` (`.jpg` + `.meta.json` с тегами аномалий, дневным эталоном и прикреплением к `233`), `PhoneLocationResolver.cs` (`PhoneAnomalySensorTarget`, адреса Кстова / комнат 10А + GPS, детектор #1/#2/#3/#4 в кадре), полноценные приложения `TikTokApp.cs` (WebView2/локальный плеер, оффлайн-режим без зависания, лайки, панель **Комментарии**), `CameraApp.cs` (зум `1×`/`2×`, адрес/GPS, эталон дня, живая связь помех с `OSAD_PhoneOLED`) и `GalleryArchiveApp.cs` (сетка `3×3`, метаданные, прикрепление к `233`, режим **«Сверка»**, **Архив О.С.А.Д.** без спойлеров и **VHS Дня 5**). Исправлен z-порядок `PhoneDisplayHost.MediaLayer` (под HUD/шторками/панелями), подключён в `LocalPhone.cs`, удалён временный `Stage1BasicCameraApp.cs`. Проверено EditMode `FeedSequenceTests` (`5/5 Passed`), PlayMode `S21PhoneTests` (`3/3 Passed`) и осмотром 5 PNG (`Logs/PhoneStage2/`).
 - [x] **Этап 3 — Сюжет, связь и экономика (выполнен 2026-12-27):** создан `PhoneStoryCatalog.cs` (7 смен по реальным точкам Кстова из заметки `09`, ветка текстовой переписки с Мамой без голоса и сбоем фото Д4/проверкой 4 подъездов Д5/кульминацией Д6, 4 камерные концовки из заметки `05`, точный каталог **`28 800 ₽`** из заметки `08`: 7 приборов `14 700 ₽` + 6 модулей защиты `14 100 ₽`); расширен `PhoneSystemState.cs` (`Transactions`, `TotalSpentRub`, `ReportedShiftCount`, `MomTrust`, `SyncStoryForDay`, `ReplyToMom`, `OrderItemStatus`, `PowerbankChargesLeft`, `EndingOutcome`). Реализованы все 4 приложения: `MessengerApp.cs` (Мама + О.С.А.Д., индикатор «печатает…», выбор ответа *тепло/сухо/промолчать*), `OsadTerminalApp.cs` (вкладки `Смена`/`Отчёт 233`/`Долг`, авто-GPS, прикреплённые фото, расчёт выплат/штрафов, финальный выбор Дня 7), `OrdersApp.cs` (`28 800 ₽`, Парковая 7Б / Победы 13, риск долга `45 000 ₽`, зарядка пауэрбанком) и финальный `SettingsApp.cs` (5 шин звука, качание, энергосбережение, пауэрбанк, яркость OLED, `Звук/Вибро/Тихо`). Удалены временные `Stage1StubApp.cs` и `Stage1BasicSettingsApp.cs`; заглушек в телефоне больше нет. `PushBanner` сделан полностью непрозрачным. Проверено PlayMode `S21PhoneTests` (`4/4 Passed`, `FAILED=0`) и осмотром 4 PNG (`Logs/PhoneStage3/`).
 - [x] **Этап 4 — «Охрана 10А», хоррор-сбои, сохранения и тесты (выполнен 2026-12-27):** `PhoneSecurityApp.cs` полностью переписан нативно на `PhoneUiKit` (`360 × 702`, `IPhoneApp`, аварийный режим отключает камеры и оставляет доступ к замку), удалён временный `PhoneSecurityAppAdapter.cs`, сохранён полный API Этапа В; создан `PhoneHorrorDirector.cs` (зарядка у верстака 10А на Ветке 2 `lab_power`, падение сети в парке «Юбилейный»/спортплощадках, реакция на перегруз `№17 «Контур»` `3×–4×` разряд / `Нет сети` / `_EmiNoise` / `_GlitchBand` и близость к `№10`/`№17` с чистым восстановлением); созданы `PhoneSaveState.cs` и `PhoneSaveService` (`phone_s21.json`, подключено к `F7 / F8` в `ObjectInteractionHud.cs` рядом с `apartment10a.json`, экспорт/импорт всех полей в `PhoneSystemState`). На клавиатуре кода исправлен символ стирания (`←` вместо неотображаемого `⌫`). Проверено PlayMode: `S21PhoneTests` (`5/5 Passed`) + `KstovoDistrictTests.PlayerCanInstallAndOperate10AStageCDefenseSmartLockSensorAndS21Cameras` (`1/1 Passed`, `5,74 с`) и осмотром 3 PNG (`Logs/PhoneStage4/`).
+- [x] **Живая лента TikTok — Вариант 1 (выполнено 2026-12-27):**
+  - **Нативный `EmbeddedPlayer.exe` (WebView2, C# 5, `22 528` байт, `SHA256: 6225D4B0A515C427781294BF482A4BB624E2AA55C7BD4C0D9F054A0293B77750`):** добавлен `ModeLive` (`https://www.tiktok.com/` в локальном профиле `%LocalAppData%\OSAD\EmbeddedPlayer`, без парсинга/приватных API/обхода капчи); команды `PRELOAD_LIVE`, `SHOW_LIVE`, `STEP_LIVE`, `MUTE`; **строгий `HIDE + mute`** (окно скрывается, открепляется, `IsMuted = true`, `<video,audio>` на паузе **без** сброса на `about:blank` для мгновенного возврата); пассивный наблюдатель `LIVE_STEP` (`LiveObserverScript` + `SourceChanged`, дебаунс `1,2 с`); перехват `Tab`/`Esc` → `KEY\tclose`. В `build.ps1` добавлен оффлайн-пропуск загрузки NuGet.
+  - **Unity-слой:** обновлены `WindowsTikTokView.cs` (`SupportsLiveWeb`, `PreloadLive`, `ShowLive`, `StepLive`, `SetMuted`, тестовый транспорт), `FeedOrchestrator.cs` (`PostsPerInsert`, `NextUnlockedOsadInsert`), `TikTokApp.cs` (перехват каждого 3-го ролика в О.С.А.Д. + строгий `HIDE + mute` на Комментариях/Шторке/Блокировке/`Нет сети`/`≤3%`/закрытии + оффлайн-фолбэк) и `LocalPhone.cs` (`PreloadLiveIfNeeded` при поднятии S21, `CloseRequested`/`BackRequested`, автовыход из TikTok в аварийном режиме `≤3%`).
+  - **Проверки:**
+    - Нативный живой IPC-тест `EmbeddedPlayer.exe` (WinForms + WebView2): `HOST` за `0,03 с`, `PRELOAD_LIVE` → `LIVE_READY` за `1,57 с`, `SHOW_LIVE` → `READY` за `0,12 с`, `HIDE` → `EXIT`: `EXITED_CLEANLY=True`, `EXIT_CODE=0`, `LEFTOVER_PROCESSES=0`, пустой `STDERR`.
+    - EditMode `FeedSequenceTests`: **`5/5 Passed`** (`0,039 с`).
+    - PlayMode `S21PhoneTests` (`-nographics`): **`5 Passed, 0 Failed, 1 Skipped`** (`2,07 с`; `UiIsRenderedIntoTheS21OledInsteadOfAWorldSpaceTile` пропущен из-за отсутствия GPU в `-nographics`; новый `OsadPhoneOsLiveTikTokRhythmPreloadAndStrictHideMuteWork` и все тесты этапов 1–4 — **Passed**).
+- [x] **Обновление TikTok — убран перехват видео О.С.А.Д. из живой ленты (выполнен 2026-12-27):** из `EmbeddedPlayer.cs` удалён `LiveObserverScript`, `SourceChanged` и `LIVE_STEP`; из `TikTokApp.cs` убраны `isOsadInsertActive`, `liveStepsSinceOsad`, `TriggerOsadInsertFromLive()`, счётчик `ОСАД: X/4` и подпись о перехвате; из `FeedOrchestrator.cs` удалён `NextUnlockedOsadInsert`. Предзагрузка (`PRELOAD_LIVE`), строгий `HIDE + mute` и доступ к выпускам О.С.А.Д. через Архив (`JumpToRecord`) сохранены. Пересобран `EmbeddedPlayer.exe` (`19 456` байт). Проверено PlayMode (`2/2 Passed`, `1,36 с`, `Logs/phone-pure-tiktok-tests.xml`).
