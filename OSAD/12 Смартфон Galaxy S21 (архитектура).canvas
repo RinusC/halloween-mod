@@ -247,7 +247,7 @@
     {
       "id": "a500000000000002",
       "type": "text",
-      "text": "- **[ ] Этап 1:** `OSAD_PhoneOLED.shader`, новые жесты рук, `PhoneUiKit` + `PhoneShellView` (`720×1560`), удаление `PetClickerApp`\n- **[ ] Этап 2:** `TikTokApp` + Комментарии, `CameraApp`, `GalleryArchiveApp` (сверка + Архив + VHS Д5)\n- **[ ] Этап 3:** `MessengerApp`, `OsadTerminalApp` (`233`), `OrdersApp` (`28 800 ₽`), `SettingsApp`\n- **[ ] Этап 4:** `SecurityApp`, хоррор-сбои, `PhoneSaveState` (`F7/F8`), скриншоты и PlayMode-тесты",
+      "text": "- **[x] Этап 1:** `OSAD_PhoneOLED.shader`, новые жесты рук, `PhoneUiKit` + `PhoneShellView` (`720×1560`), удаление `PetClickerApp`\n- **[x] Этап 2:** `TikTokApp` + Комментарии, `CameraApp`, `GalleryArchiveApp` (сверка + Архив + VHS Д5)\n- **[x] Этап 3:** `MessengerApp`, `OsadTerminalApp` (`233`), `OrdersApp` (`28 800 ₽`), `SettingsApp`\n- **[x] Этап 4:** нативный `PhoneSecurityApp`, `PhoneHorrorDirector`, `PhoneSaveState` (`F7/F8`), скриншоты и PlayMode-тесты",
       "x": 1440,
       "y": 240,
       "width": 370,
