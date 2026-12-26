@@ -1,0 +1,394 @@
+{
+  "nodes": [
+    {
+      "id": "grp-yard",
+      "type": "group",
+      "label": "Двор Рачкова, 10А (снаружи · СВ фасад)",
+      "x": 0,
+      "y": -320,
+      "width": 1280,
+      "height": 230,
+      "color": "5"
+    },
+    {
+      "id": "node-yard-lamps",
+      "type": "text",
+      "text": "### Фонари, берёзы и проезд 10А\n- Обзор из окон **Главной лаборатории**, **Кухни** и **Лоджии**\n- Точка наблюдения за **#1 «Протез»**\n- Свет в окне 2 эт. виден снизу (кадр ТВ в День 4)",
+      "x": 30,
+      "y": -275,
+      "width": 410,
+      "height": 155,
+      "color": "5"
+    },
+    {
+      "id": "node-yard-spawn",
+      "type": "text",
+      "text": "### `spawn_10a` → Переход `10Б` → Победы, 13\n- Ближайший маршрут за едой/свечами (`300–450 ₽`)\n- Самовывоз оборудования: **Парковая, 7Б**\n- Контроль «хвоста» **#2 «Повтор»** до входа в подъезд",
+      "x": 470,
+      "y": -275,
+      "width": 400,
+      "height": 155,
+      "color": "5"
+    },
+    {
+      "id": "node-yard-ext",
+      "type": "text",
+      "text": "### Окно Саши (2-й этаж, ~+3,2 м)\n- Настоящие прозрачные стёкла без `Window Backdrop`\n- Слышен приглушённый звук двора (`OccludedAudioSource`)\n- Отличная точка для оценки погоды и силуэтов",
+      "x": 900,
+      "y": -275,
+      "width": 350,
+      "height": 155,
+      "color": "5"
+    },
+
+    {
+      "id": "grp-apt",
+      "type": "group",
+      "label": "3-комнатная квартира-лаборатория (2-й этаж · кв. 5 · ~68–72 м²)",
+      "x": 0,
+      "y": -40,
+      "width": 1280,
+      "height": 680,
+      "color": "4"
+    },
+    {
+      "id": "node-kitchen",
+      "type": "text",
+      "text": "### Кухня (~9,5 м²)\n- Окно во двор 10А\n- **Плита**, **чайник**, **раковина** (вода/тушение свечей)\n- **Холодильник** (гул = индикатор `Breaker kitchen_bath` и фона **#3**)\n- Стол, табуреты, **настенные часы**, ужин/чай (`300–450 ₽`)",
+      "x": 30,
+      "y": 15,
+      "width": 320,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "node-loggia",
+      "type": "text",
+      "text": "### Лоджия (~3,5 м², застеклена)\n- Выход из Главной лаборатории\n- Открытое прослушивание двора 10А\n- Ориентир фасада снизу",
+      "x": 400,
+      "y": 10,
+      "width": 440,
+      "height": 105,
+      "color": "4"
+    },
+    {
+      "id": "node-lab",
+      "type": "text",
+      "text": "### Комната 1: Главная лаборатория (~20 м²)\n- Окно во двор 10А + выход на лоджию\n- **Верстак** (`research_workstation`) + зарядная станция S21\n- Стойка **CRT-ТВ + VCR + радио `94.3 FM`**\n- **Доска расследования + сейф (`0419`)**\n- Стеллажи и кабель-каналы О.С.А.Д.",
+      "x": 400,
+      "y": 135,
+      "width": 440,
+      "height": 205,
+      "color": "3"
+    },
+    {
+      "id": "node-bedroom",
+      "type": "text",
+      "text": "### Комната 3: Спальня Саши (~13,5 м²)\n- Тихая дальняя комната (жилой контраст)\n- **Кровать (сон и смена дня)**\n- Прикроватная тумба + **будильник**\n- Настольная лампа, шкаф, личные вещи",
+      "x": 890,
+      "y": 15,
+      "width": 360,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "node-bath",
+      "type": "text",
+      "text": "### Санузел (~4,8 м²)\n- Ванна, раковина, стояк/трубы\n- **Зеркало** + УФ-метка `LOCK: 732`\n- **Стиральная машина**\n- Шкаф (`Laundry cabinet`)",
+      "x": 30,
+      "y": 300,
+      "width": 250,
+      "height": 200,
+      "color": "4"
+    },
+    {
+      "id": "node-corridor",
+      "type": "text",
+      "text": "### Коридор-распредузел\n- Связывает Кухню, Санузел, Лабораторию, Архив, Спальню и Кладовку\n- Акустический буфер при сбоях",
+      "x": 300,
+      "y": 365,
+      "width": 195,
+      "height": 135
+    },
+    {
+      "id": "node-hallway",
+      "type": "text",
+      "text": "### Прихожая-шлюз (~6 м²)\n- **Входная дверь** (глазок, скотч, **умный замок `4 200 ₽`**, **задвижка `1 350 ₽`**, **магнитный датчик `1 700 ₽`**)\n- **Электрощиток v2** (`main` + 4 ветки)\n- **Домофон** · Полка выхода (ключи, пропуск, фонарь)\n- **Wi-Fi камера #2 (`2 900 ₽`)**",
+      "x": 515,
+      "y": 365,
+      "width": 275,
+      "height": 250,
+      "color": "2"
+    },
+    {
+      "id": "node-archive",
+      "type": "text",
+      "text": "### Комната 2: Архив / Изолятор (~11,5 м²)\n- Плотные шторы (тёмная зона)\n- **УФ-стол** осмотра улик, образцы\n- **Шкатулка (`732`)**, вытяжной короб\n- Запас свечей / аварийного света (`450 ₽`)\n- Безопасный карман на 90 с при перегрузе **#3**",
+      "x": 815,
+      "y": 295,
+      "width": 240,
+      "height": 240,
+      "color": "6"
+    },
+    {
+      "id": "node-storage",
+      "type": "text",
+      "text": "### Кладовка (~2 м²)\n- Якорь для маркировки **скотчем (`200 ₽`)**\n\n### СЛОТ #2 «ДОСТРОЙКИ»\n- Лишняя дверь рядом с кладовкой\n- Проверка дальномером / УФ",
+      "x": 1075,
+      "y": 295,
+      "width": 180,
+      "height": 240,
+      "color": "1"
+    },
+
+    {
+      "id": "grp-stairwell",
+      "type": "group",
+      "label": "Подъезд №1 · 1–2 этаж (бесшовный контур, без лифта)",
+      "x": 200,
+      "y": 700,
+      "width": 840,
+      "height": 220,
+      "color": "2"
+    },
+    {
+      "id": "node-landing",
+      "type": "text",
+      "text": "### Лестничная площадка 2-го этажа\n- 2–3 запертые соседские двери\n- **Wi-Fi камера #1 (`3 500 ₽`)** над дверью\n- Выше 2 эт. — запертая решётка (3–9 эт. закрыты)",
+      "x": 230,
+      "y": 745,
+      "width": 350,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "node-slot1",
+      "type": "text",
+      "text": "### СЛОТ #1 «ДОСТРОЙКИ»\n- Глухая стена площадки 2 эт.\n- Проверка: лазерный дальномер + УФ\n- **Не открывать даже спасаясь от #1**",
+      "x": 605,
+      "y": 745,
+      "width": 215,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "node-stairs",
+      "type": "text",
+      "text": "### Марш → 1 эт.\n- Почтовые ящики\n- Дверь с домофоном\n- Выход во двор 10А",
+      "x": 845,
+      "y": 745,
+      "width": 170,
+      "height": 150
+    },
+
+    {
+      "id": "grp-systems",
+      "type": "group",
+      "label": "Системы, экономика и угрозы",
+      "x": 1350,
+      "y": -320,
+      "width": 470,
+      "height": 1240,
+      "color": "6"
+    },
+    {
+      "id": "node-fusebox",
+      "type": "text",
+      "text": "### Электрощиток v2 (`ApartmentFuseBox`)\n1. `Breaker main` — общий ввод\n2. `Breaker security` — замок, камеры #1/#2, домофон, свет прихожей\n3. `Breaker lab_power` — **ПЕРВЫМ гасить при #3!** (ТВ, VCR, радио, розетки, зарядка)\n4. `Breaker lighting` — свет 3 комнат и ванной\n5. `Breaker kitchen_bath` — холодильник, плита, чайник, стиралка",
+      "x": 1380,
+      "y": -275,
+      "width": 410,
+      "height": 235,
+      "color": "3"
+    },
+    {
+      "id": "node-defense",
+      "type": "text",
+      "text": "### Покупаемая защита (`14 100 ₽`)\n- Светильник/свечи: **`450 ₽`** (Победы, 13)\n- Мех. задвижка: **`1 350 ₽`** (иммунна к #3)\n- Умный замок: **`4 200 ₽`** (сбой push от #3)\n- Магнитный датчик: **`1 700 ₽`** (батарейка CR2032)\n- Камера площадки #1: **`3 500 ₽`** (`8–12 fps`)\n- Камера прихожей #2: **`2 900 ₽`** (мёртвая зона → Архив)",
+      "x": 1380,
+      "y": -10,
+      "width": 410,
+      "height": 235,
+      "color": "2"
+    },
+    {
+      "id": "node-anomalies",
+      "type": "text",
+      "text": "### Точки давления 4 аномалий\n- **#1 №10 «Протез» (`9/10`):** двор 10А за окнами, фонари, переход 10Б\n- **#2 №14 «Повтор» (`7/10`):** площадка 2 эт., ручка двери, подсмотренный код\n- **#3 №17 «Контур» (`8/10`):** щиток, холодильник, ТВ, `94.3 FM`, push замка, камеры\n- **#4 №21 «Достройка» (`9/10`):** Слот #1 (площадка) и Слот #2 (у кладовки)",
+      "x": 1380,
+      "y": 255,
+      "width": 410,
+      "height": 235,
+      "color": "1"
+    },
+    {
+      "id": "node-tech",
+      "type": "text",
+      "text": "### Технические инварианты Unity\n- Бесшовная стыковка с `KstovoDistrict7.unity`\n- `0 _EMISSION` на неактивных материалах\n- `≤ 2–3` shadow-caster источника\n- 3-слойная окклюзия: Двор ↔ Подъезд ↔ Квартира\n- Камеры S21: `RenderTexture 256×144`, `8–12 fps` (только при открытом экране)\n- Сохранение: `ApartmentSaveState`",
+      "x": 1380,
+      "y": 520,
+      "width": 410,
+      "height": 205,
+      "color": "5"
+    },
+    {
+      "id": "node-doc",
+      "type": "file",
+      "file": "Halloween/OSAD/11 Квартира-лаборатория (Рачкова 10А) — планировка и рабочие нюансы.md",
+      "x": 1380,
+      "y": 755,
+      "width": 410,
+      "height": 140
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-lab-loggia",
+      "fromNode": "node-lab",
+      "fromSide": "top",
+      "toNode": "node-loggia",
+      "toSide": "bottom",
+      "label": "выход"
+    },
+    {
+      "id": "e-loggia-yard",
+      "fromNode": "node-loggia",
+      "fromSide": "top",
+      "toNode": "node-yard-lamps",
+      "toSide": "bottom",
+      "color": "5",
+      "label": "обзор / звук"
+    },
+    {
+      "id": "e-kitchen-yard",
+      "fromNode": "node-kitchen",
+      "fromSide": "top",
+      "toNode": "node-yard-lamps",
+      "toSide": "bottom",
+      "color": "5",
+      "label": "окно"
+    },
+    {
+      "id": "e-ext-lab",
+      "fromNode": "node-yard-ext",
+      "fromSide": "bottom",
+      "toNode": "node-lab",
+      "toSide": "top",
+      "color": "1",
+      "label": "кадр ТВ (День 4)"
+    },
+    {
+      "id": "e-hall-landing",
+      "fromNode": "node-hallway",
+      "fromSide": "bottom",
+      "toNode": "node-landing",
+      "toSide": "top",
+      "color": "2",
+      "label": "входная дверь"
+    },
+    {
+      "id": "e-landing-stairs",
+      "fromNode": "node-landing",
+      "fromSide": "right",
+      "toNode": "node-stairs",
+      "toSide": "left",
+      "label": "1 пролёт"
+    },
+    {
+      "id": "e-stairs-yard",
+      "fromNode": "node-stairs",
+      "fromSide": "top",
+      "toNode": "node-yard-spawn",
+      "toSide": "bottom",
+      "color": "5",
+      "label": "подъезд №1 → двор"
+    },
+    {
+      "id": "e-hall-corridor",
+      "fromNode": "node-hallway",
+      "fromSide": "left",
+      "toNode": "node-corridor",
+      "toSide": "right"
+    },
+    {
+      "id": "e-hall-lab",
+      "fromNode": "node-hallway",
+      "fromSide": "top",
+      "toNode": "node-lab",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e-hall-archive",
+      "fromNode": "node-hallway",
+      "fromSide": "right",
+      "toNode": "node-archive",
+      "toSide": "left"
+    },
+    {
+      "id": "e-corridor-kitchen",
+      "fromNode": "node-corridor",
+      "fromSide": "top",
+      "toNode": "node-kitchen",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e-corridor-bath",
+      "fromNode": "node-corridor",
+      "fromSide": "left",
+      "toNode": "node-bath",
+      "toSide": "right"
+    },
+    {
+      "id": "e-corridor-bedroom",
+      "fromNode": "node-corridor",
+      "fromSide": "top",
+      "toNode": "node-bedroom",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e-archive-storage",
+      "fromNode": "node-archive",
+      "fromSide": "right",
+      "toNode": "node-storage",
+      "toSide": "left",
+      "color": "1",
+      "label": "рядом Слот #2"
+    },
+    {
+      "id": "e-landing-slot1",
+      "fromNode": "node-landing",
+      "fromSide": "right",
+      "toNode": "node-slot1",
+      "toSide": "left",
+      "color": "1",
+      "label": "Слот #1"
+    },
+    {
+      "id": "e-fuse-lab",
+      "fromNode": "node-fusebox",
+      "fromSide": "left",
+      "toNode": "node-hallway",
+      "toSide": "right",
+      "color": "3",
+      "label": "питание"
+    },
+    {
+      "id": "e-def-hall",
+      "fromNode": "node-defense",
+      "fromSide": "left",
+      "toNode": "node-hallway",
+      "toSide": "right",
+      "color": "2",
+      "label": "монтаж"
+    },
+    {
+      "id": "e-anom-slots",
+      "fromNode": "node-anomalies",
+      "fromSide": "left",
+      "toNode": "node-storage",
+      "toSide": "right",
+      "color": "1",
+      "label": "#4"
+    }
+  ]
+}
